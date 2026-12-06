@@ -7,6 +7,7 @@ use Mdb\PayPal\Ipn\Message;
 use PhpSpec\ObjectBehavior;
 use Prophecy\Argument;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
 
 class GuzzleServiceSpec extends ObjectBehavior
 {
@@ -23,9 +24,11 @@ class GuzzleServiceSpec extends ObjectBehavior
     public function it_should_return_a_service_response_when_verifying_an_ipn_message(
         ClientStub $httpClient,
         Message $message,
-        ResponseInterface $response
+        ResponseInterface $response,
+        StreamInterface $body
     ) {
-        $response->getBody()->willReturn('foo');
+        $body->__toString()->willReturn('foo');
+        $response->getBody()->willReturn($body);
 
         $httpClient->post(
             Argument::type('string'),
